@@ -30,6 +30,8 @@
       </button>
       <input #fileInput type="file" accept="image/*" style="display: none" (click)="fileInput.value = ''" (change)="fileChangeEvent($event)" />
       <button mat-raised-button color="primary" (click)="onTrainModel()">Treinar modelo</button>
+      <button mat-raised-button color="primary" (click)="onTestApi()">Testar API</button>
+      <span *ngIf="apiTestText">{{ apiTestText }}</span>
     </div>
 
     <div class="analysis-main-layout">

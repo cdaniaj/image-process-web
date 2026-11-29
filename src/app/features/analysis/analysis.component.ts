@@ -65,6 +65,7 @@ export class AnalysisComponent {
   assistantOpen = false;
 
   stage: 'analysis' | 'result' | 'error' = 'analysis';
+  apiTestText = '';
 
   audioFile: File | null = null;
   audioAnalysis: AudioAnalysisResponse | null = null;
@@ -100,6 +101,16 @@ export class AnalysisComponent {
     private cd: ChangeDetectorRef,
     private sanitizer: DomSanitizer
   ) {}
+
+  onTestApi(): void {
+    this.patientService.testApi().subscribe({
+      next: (text) => {
+        this.apiTestText = text;
+        this.cd.detectChanges();
+      },
+      error: (error) => console.error('[AnalysisComponent] API test failed:', error),
+    });
+  }
 
   onConfirmSample(): void {
     if (this.result?.patient_data) {
