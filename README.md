@@ -105,6 +105,7 @@ Dockerfile                                  # Containerização (build + nginx)
 - Centraliza tratamento de erros HTTP
 
 #### **2. PatientService** (`src/app/core/services/patient.service.ts`)
+- `testApi()` - Solicita `GET http://localhost:8000/test-bmad` como texto
 - `analyzeImage()` - Envia imagem para análise no backend
 - `analyzeImageMock()` - Simula resposta da API (teste local)
 - `confirmSample()` - Confirma amostra no backend
@@ -207,6 +208,14 @@ Recompila automaticamente ao detectar mudanças.
 ---
 
 ## 🔌 Integração com Backend
+
+### Endpoint de teste local
+
+- **Método:** `GET`
+- **URL:** `http://localhost:8000/test-bmad`
+- **Resposta:** texto literal `primeira feature feita por bmad`
+
+Na rota inicial, o botão **Testar API** chama essa URL e exibe a resposta como texto simples. A falha não apresenta feedback dedicado nesta entrega.
 
 ### Endpoint de Análise
 
