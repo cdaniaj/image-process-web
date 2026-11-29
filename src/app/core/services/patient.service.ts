@@ -21,6 +21,10 @@ export class PatientService {
     // If ApiService exposes baseUrl, keep baseEndpoint empty; otherwise can set here
   }
 
+  testApi(): Observable<string> {
+    return this.http.get(`${this.baseEndpoint}/test-bmad`, { responseType: 'text' });
+  }
+
   analyzeImage(file: File, patientName: string, patientId: string): Observable<AnalysisResponse> {
     const formData = new FormData();
     formData.append('file', file);
